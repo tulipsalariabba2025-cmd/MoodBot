@@ -1,12 +1,10 @@
-# Mood Bot with Matplotlib (IDLE version)
+
 import matplotlib
-matplotlib.use("TkAgg")  # ensures plots work in IDLE
 import matplotlib.pyplot as plt
 
 print("Hello! I'm MoodBot 😊")
 print("Type 'bye' anytime to end our chat.\n")
 
-# Keep track of mood counts
 mood_count = {
     "Happy": 0,
     "Sad": 0,
@@ -16,7 +14,6 @@ mood_count = {
     "Other": 0
 }
 
-# --- Chat Loop ---
 while True:
     mood = input("How are you feeling today? ").lower()
 
@@ -24,7 +21,6 @@ while True:
         print("\nGoodbye! Let's see your mood summary 📊")
         break
 
-    # --- Mood Detection ---
     if "happy" in mood or "good" in mood or "great" in mood:
         print("That's awesome! Keep smiling 😄")
         mood_count["Happy"] += 1
@@ -44,13 +40,11 @@ while True:
         print("Hmm, I see. Thanks for sharing how you feel ❤️")
         mood_count["Other"] += 1
 
-# --- Visualization ---
 moods = list(mood_count.keys())
 counts = list(mood_count.values())
 
 plt.figure(figsize=(12,5))
 
-# --- Bar Chart ---
 plt.subplot(1, 2, 1)
 plt.bar(moods, counts, color=['skyblue', 'pink', 'lightcoral', 'lightgreen', 'khaki', 'plum'], edgecolor='black')
 plt.title("Mood Frequency Bar Chart 😊")
@@ -58,7 +52,6 @@ plt.xlabel("Mood")
 plt.ylabel("Count")
 plt.grid(axis='y', linestyle='--', alpha=0.6)
 
-# --- Pie Chart ---
 plt.subplot(1, 2, 2)
 plt.pie(counts, labels=moods, autopct='%1.1f%%', startangle=90,
         colors=['skyblue', 'pink', 'lightcoral', 'lightgreen', 'khaki', 'plum'])
