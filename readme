@@ -1,0 +1,135 @@
+Mood Bot with Matplotlib
+Overview
+
+Mood Bot with Matplotlib is a simple and interactive Python chatbot that helps users record and visualize their emotions 
+in a fun and engaging way. The bot chats naturally with the user, identifies emotions like happy, sad, angry, tired, or bored, 
+and then creates colorful bar and pie charts to show the overall mood summary. It combines basic text interaction with 
+data visualization, promoting emotional awareness using the power of Python.
+
+Features
+• Simple, natural conversation through console input
+• Recognizes multiple moods using keyword detection
+• Displays visual mood summary with bar and pie charts
+• Uses Matplotlib for easy and clear visualization
+• Encourages reflection on emotional trends
+Requirements
+Before running the project, ensure the following are installed:
+• Python 3.x
+• Matplotlib
+To install Matplotlib, run the command:
+
+pip install matplotlib
+How to Run
+Copy the project code into a file named mood_bot.py.
+Open IDLE or your terminal/command prompt.
+Navigate to the folder containing the file.
+Run the command: python mood_bot.py
+Chat with the bot! Type how you’re feeling (e.g., happy, sad, tired).
+When done, type 'bye' to end the chat and view your mood summary charts.
+Code Explanation
+
+1. Chat Interaction: The bot asks the user about their mood repeatedly and identifies emotional keywords. 
+2. Visualization: After chatting, Matplotlib displays bar and pie charts showing mood frequency and distribution.
+
+Full Code
+
+import matplotlib
+matplotlib.use("TkAgg")
+import matplotlib.pyplot as plt
+
+print("Hello! I'm MoodBot 😊")
+print("Type 'bye' anytime to end our chat.\n")
+
+mood_count = {
+    "Happy": 0,
+    "Sad": 0,
+    "Angry": 0,
+    "Tired": 0,
+    "Bored": 0,
+    "Other": 0
+}
+
+while True:
+    mood = input("How are you feeling today? ").lower()
+
+    if mood == "bye":
+        print("\nGoodbye! Let's see your mood summary 📊")
+        break
+
+    if "happy" in mood or "good" in mood or "great" in mood:
+        print("That's awesome! Keep smiling 😄")
+        mood_count["Happy"] += 1
+    elif "sad" in mood or "upset" in mood or "bad" in mood:
+        print("I'm sorry you're feeling sad 😢. Things will get better soon!")
+        mood_count["Sad"] += 1
+    elif "angry" in mood or "mad" in mood:
+        print("Take a deep breath 😤. It's okay to feel that way sometimes.")
+        mood_count["Angry"] += 1
+    elif "tired" in mood or "sleepy" in mood:
+        print("You should get some rest 😴.")
+        mood_count["Tired"] += 1
+    elif "bored" in mood:
+        print("Maybe try something fun or creative 🎨🎶")
+        mood_count["Bored"] += 1
+    else:
+        print("Hmm, I see. Thanks for sharing how you feel ❤️")
+        mood_count["Other"] += 1
+
+moods = list(mood_count.keys())
+counts = list(mood_count.values())
+
+plt.figure(figsize=(12,5))
+plt.subplot(1, 2, 1)
+plt.bar(moods, counts, color=['skyblue', 'pink', 'lightcoral', 'lightgreen', 'khaki', 'plum'], edgecolor='black')
+plt.title("Mood Frequency Bar Chart 😊")
+plt.xlabel("Mood")
+plt.ylabel("Count")
+plt.grid(axis='y', linestyle='--', alpha=0.6)
+
+plt.subplot(1, 2, 2)
+plt.pie(counts, labels=moods, autopct='%1.1f%%', startangle=90,
+        colors=['skyblue', 'pink', 'lightcoral', 'lightgreen', 'khaki', 'plum'])
+plt.title("Mood Distribution Pie Chart 🥧")
+
+plt.tight_layout()
+plt.show(block=True)
+input("Press Enter to exit...")
+
+Example Output
+
+Hello! I'm MoodBot 😊
+How are you feeling today? happy
+That's awesome! Keep smiling 😄
+How are you feeling today? bored
+Maybe try something fun or creative 🎨🎶
+How are you feeling today? tired
+You should get some rest 😴
+How are you feeling today? bye
+
+Goodbye! Let's see your mood summary 📊
+
+Future Enhancements
+• Add Natural Language Processing (NLP) for better emotion detection
+• Include more moods like anxious, calm, or excited
+• Store user data for long-term tracking
+• Create a GUI using Tkinter or a web app using Streamlit
+• Integrate motivational quotes or tips based on mood
+Authors
+
+Tulip Salaria (Roll No: 58)
+Manbhavna Khanna (Roll No: 8)
+Swasti Sinha (Roll No: 53)
+
+Department: BBA AI, Semester 1
+Supervisor: Dawachyophel
+Institution: SAII
+Submission Date: 5th November 2025
+
+References
+• Python Official Documentation - https://docs.python.org/
+• Matplotlib Documentation - https://matplotlib.org/
+• GeeksforGeeks – Python Projects
+• TutorialsPoint – Data Visualization in Python
+• Research Papers on Mood Tracking Chatbots (2023–2025)
+License
+This project is created for academic and educational purposes only. You may use and modify it with proper credit.
